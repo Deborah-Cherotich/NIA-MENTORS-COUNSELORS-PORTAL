@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nia — Join as Mentor or Counselor</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="register.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     ROLE SELECTION SECTION
+     ============================================================ -->
+<div class="role-selection" id="role-selection">
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Nia<span>.</span></a>
+      <div class="nav-links">
+        <a href="#">How It Works</a>
+        <a href="#">Success Stories</a>
+        <a href="#">Contact</a>
+        <a href="login.html" class="nav-login">Sign In</a>
+      </div>
+    </nav>
+
+    <div class="role-header">
+      <h1>Join Our Professional Community</h1>
+      <p>Choose your path and start making a difference in students' lives today</p>
+    </div>
+
+    <div class="role-grid">
+      <!-- Mentor Card -->
+      <div class="role-card" data-role="mentor" id="mentorCard" onclick="selectRole('mentor')">
+        <div class="role-icon mentor-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 12v5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Become a Mentor</h3>
+        <p>Share your industry expertise and guide students toward their dream careers</p>
+        <ul>
+          <li>✓ Career guidance sessions</li>
+          <li>✓ Industry networking opportunities</li>
+          <li>✓ Build your professional brand</li>
+        </ul>
+        <div class="role-check"></div>
+      </div>
+
+      <!-- Counselor Card -->
+      <div class="role-card" data-role="counselor" id="counselorCard" onclick="selectRole('counselor')">
+        <div class="role-icon counselor-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Become a Counselor</h3>
+        <p>Support student wellbeing with professional counseling and guidance</p>
+        <ul>
+          <li>✓ Professional counseling sessions</li>
+          <li>✓ Student appointment management</li>
+          <li>✓ Verified professional profile</li>
+        </ul>
+        <div class="role-check"></div>
+      </div>
+    </div>
+
+    <div class="role-action">
+      <button class="btn-continue" id="continueBtn" onclick="proceedToRegistration()" disabled>Continue to Registration →</button>
+      <p class="login-prompt">Already have an account? <a href="login.html">Sign in here</a></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     REGISTRATION FORM (Hidden until role selected)
+     ============================================================ -->
+<div class="registration-wrapper" id="registration-wrapper" style="display: none;">
+  <div class="container">
+    <nav class="navbar reg-nav">
+      <a href="index.html" class="logo">Nia<span>.</span></a>
+      <div class="nav-right">
+        <span class="step-badge" id="stepBadge">Step 1 of 5</span>
+        <button class="btn-cancel" onclick="cancelRegistration()">Cancel</button>
+      </div>
+    </nav>
+
+    <div class="registration-layout">
+      <!-- Left Column - Progress -->
+      <div class="reg-progress">
+        <div class="progress-card">
+          <div class="progress-header">
+            <h3 id="regRoleTitle">Mentor Registration</h3>
+            <p id="regRoleDesc">Share your expertise and guide the next generation</p>
+          </div>
+          
+          <div class="steps-list" id="stepsList">
+            <div class="step-item active" data-step="1" onclick="goToStep(1)">
+              <div class="step-number">1</div>
+              <div class="step-info">
+                <div class="step-title">Basic Information</div>
+                <div class="step-desc">Personal & professional details</div>
+              </div>
+            </div>
+            <div class="step-item" data-step="2" onclick="goToStep(2)">
+              <div class="step-number">2</div>
+              <div class="step-info">
+                <div class="step-title">Occupation</div>
+                <div class="step-desc">Your professional background</div>
+              </div>
+            </div>
+            <div class="step-item" data-step="3" onclick="goToStep(3)">
+              <div class="step-number">3</div>
+              <div class="step-info">
+                <div class="step-title">Qualifications</div>
+                <div class="step-desc">Education & credentials</div>
+              </div>
+            </div>
+            <div class="step-item" data-step="4" onclick="goToStep(4)">
+              <div class="step-number">4</div>
+              <div class="step-info">
+                <div class="step-title">Licensing</div>
+                <div class="step-desc">Certifications & documents</div>
+              </div>
+            </div>
+            <div class="step-item" data-step="5" onclick="goToStep(5)">
+              <div class="step-number">5</div>
+              <div class="step-info">
+                <div class="step-title">Profile</div>
+                <div class="step-desc">Photo & media</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="progress-label">Profile Completion</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Form -->
+      <div class="reg-form-container">
+        <form id="registrationForm" onsubmit="return false;">
+          <input type="hidden" id="userRole" name="userRole" value="">
+
+          <!-- Step 1: Basic Information -->
+          <div class="form-step active" id="step1">
+            <div class="form-header">
+              <h2>Basic Information</h2>
+              <p>Tell us about yourself to get started</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label>First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" placeholder="Enter your first name" required>
+              </div>
+              <div class="form-field">
+                <label>Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" placeholder="Enter your last name" required>
+              </div>
+              <div class="form-field full-width">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="your.email@example.com" required>
+                <span class="field-hint">This will be your login credential</span>
+              </div>
+              <div class="form-field">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="+254 XXX XXX XXX">
+              </div>
+              <div class="form-field">
+                <label>Location</label>
+                <input type="text" id="location" placeholder="City, Country">
+              </div>
+              <div class="form-field full-width">
+                <label>Professional Bio <span class="required">*</span></label>
+                <textarea id="bio" rows="4" placeholder="Share your background, expertise, and what students can expect..." required></textarea>
+              </div>
+              <div class="form-field full-width">
+                <label>Languages Spoken</label>
+                <div class="tag-wrap" id="languagesContainer">
+                  <input type="text" class="tag-input" id="languageInput" placeholder="Type a language and press Enter">
+                </div>
+                <input type="hidden" id="languages" name="languages">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Occupation (Mentor Only) -->
+          <div class="form-step" id="step2">
+            <div class="form-header">
+              <h2>Professional Occupation</h2>
+              <p>Tell us about your career and expertise</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label>Current Job Title <span class="required">*</span></label>
+                <input type="text" id="jobTitle" placeholder="e.g., Senior Software Engineer, Product Manager" required>
+              </div>
+              <div class="form-field full-width">
+                <label>Employer / Organization</label>
+                <input type="text" id="employer" placeholder="e.g., Google, Safaricom, Self-employed">
+              </div>
+              <div class="form-field">
+                <label>Industry <span class="required">*</span></label>
+                <select id="industry" required>
+                  <option value="">Select industry</option>
+                  <option>Technology & Software</option>
+                  <option>Finance & Banking</option>
+                  <option>Healthcare & Life Sciences</option>
+                  <option>Education & Academia</option>
+                  <option>Engineering & Manufacturing</option>
+                  <option>Business & Consulting</option>
+                  <option>Creative Arts & Media</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Years of Experience <span class="required">*</span></label>
+                <select id="experience" required>
+                  <option value="">Select range</option>
+                  <option>0-2 years</option>
+                  <option>3-5 years</option>
+                  <option>6-10 years</option>
+                  <option>11-15 years</option>
+                  <option>15+ years</option>
+                </select>
+              </div>
+              <div class="form-field full-width">
+                <label>Areas of Mentorship <span class="required">*</span></label>
+                <div class="tag-wrap" id="areasContainer">
+                  <input type="text" class="tag-input" id="areaInput" placeholder="Type an area and press Enter">
+                </div>
+                <input type="hidden" id="mentorshipAreas">
+                <span class="field-hint">e.g., Career Planning, Technical Skills, Leadership</span>
+              </div>
+              <div class="form-field full-width">
+                <label>Specializations</label>
+                <div class="tag-wrap" id="specializationsContainer">
+                  <input type="text" class="tag-input" id="specializationInput" placeholder="Type a specialization and press Enter">
+                </div>
+                <input type="hidden" id="specializations">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Qualifications -->
+          <div class="form-step" id="step3">
+            <div class="form-header">
+              <h2>Educational Qualifications</h2>
+              <p>Your academic background and credentials</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label>Highest Education Level <span class="required">*</span></label>
+                <select id="educationLevel" required>
+                  <option value="">Select level</option>
+                  <option>Diploma</option>
+                  <option>Bachelor's Degree</option>
+                  <option>Master's Degree</option>
+                  <option>PhD / Doctorate</option>
+                  <option>Professional Certification</option>
+                </select>
+              </div>
+              <div class="form-field full-width">
+                <label>Field of Study <span class="required">*</span></label>
+                <input type="text" id="fieldOfStudy" placeholder="e.g., Computer Science, Psychology" required>
+              </div>
+              <div class="form-field">
+                <label>Institution <span class="required">*</span></label>
+                <input type="text" id="institution" placeholder="University name" required>
+              </div>
+              <div class="form-field">
+                <label>Graduation Year</label>
+                <input type="number" id="gradYear" placeholder="YYYY">
+              </div>
+            </div>
+
+            <!-- Counselor Only Section -->
+            <div id="counselorFields" style="display: none;">
+              <div class="divider"></div>
+              <div class="form-header">
+                <h2>Counseling Specialization</h2>
+                <p>Tell us about your counseling expertise</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-field full-width">
+                  <label>Primary Counseling Type</label>
+                  <select id="counselingType">
+                    <option value="">Select type</option>
+                    <option>Career Counseling</option>
+                    <option>Academic Counseling</option>
+                    <option>Mental Health & Wellness</option>
+                    <option>Personal Development</option>
+                    <option>Crisis Intervention</option>
+                  </select>
+                </div>
+                <div class="form-field full-width">
+                  <label>Therapeutic Approaches</label>
+                  <div class="tag-wrap" id="approachesContainer">
+                    <input type="text" class="tag-input" id="approachInput" placeholder="Type an approach and press Enter">
+                  </div>
+                  <input type="hidden" id="approaches">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Licensing & Certifications -->
+          <div class="form-step" id="step4">
+            <div class="form-header">
+              <h2>Licensing & Certifications</h2>
+              <p>Professional credentials and documentation</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label>Professional License Number</label>
+                <input type="text" id="licenseNumber" placeholder="License number">
+              </div>
+              <div class="form-field full-width">
+                <label>Issuing Body</label>
+                <input type="text" id="issuingBody" placeholder="e.g., Kenya Counsellors Association">
+              </div>
+              <div class="form-field">
+                <label>License Expiry Date</label>
+                <input type="date" id="licenseExpiry">
+              </div>
+              <div class="form-field">
+                <label>License Document</label>
+                <div class="upload-zone" id="licenseUpload">
+                  <input type="file" id="licenseFile" style="display: none;">
+                  <div class="upload-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3v12m0 0-3-3m3 3 3-3M5 21h14" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <p class="uz-title">Upload license document</p>
+                    <p class="uz-sub">PDF, JPG, PNG (max 5MB)</p>
+                    <p class="uz-name" id="licenseFileName"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="divider full-width"></div>
+
+              <div class="form-field full-width">
+                <label>Certifications</label>
+                <div class="tag-wrap" id="certsContainer">
+                  <input type="text" class="tag-input" id="certInput" placeholder="Type a certification and press Enter">
+                </div>
+                <input type="hidden" id="certifications">
+              </div>
+              <div class="form-field full-width">
+                <label>Certificate Document</label>
+                <div class="upload-zone" id="certUpload">
+                  <input type="file" id="certFile" style="display: none;">
+                  <div class="upload-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3v12m0 0-3-3m3 3 3-3M5 21h14" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <p class="uz-title">Upload certificate</p>
+                    <p class="uz-sub">PDF, JPG, PNG (max 5MB)</p>
+                    <p class="uz-name" id="certFileName"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Profile & Media -->
+          <div class="form-step" id="step5">
+            <div class="form-header">
+              <h2>Profile & Media</h2>
+              <p>Complete your professional profile</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label>Profile Photo</label>
+                <div class="avatar-row">
+                  <div class="avatar-circle" id="photoPreview">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <circle cx="16" cy="12" r="6" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M4 28c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                  <div class="avatar-meta">
+                    <p>Upload a clear, professional headshot</p>
+                    <span>JPG or PNG, recommended 400×400px, max 2MB</span>
+                    <button type="button" class="btn-outline" onclick="document.getElementById('profilePhoto').click()">Choose Photo</button>
+                    <input type="file" id="profilePhoto" accept="image/*" style="display: none;">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field full-width">
+                <label>LinkedIn Profile</label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+              </div>
+              <div class="form-field full-width">
+                <label>Personal Website</label>
+                <input type="url" id="website" placeholder="https://yourwebsite.com">
+              </div>
+              <div class="form-field full-width">
+                <label>Introduction Video</label>
+                <input type="url" id="videoUrl" placeholder="https://youtube.com/watch?v=...">
+              </div>
+
+              <div class="divider full-width"></div>
+
+              <div class="form-field">
+                <label>Session Duration</label>
+                <select id="sessionDuration">
+                  <option value="30">30 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="60">60 minutes</option>
+                  <option value="90">90 minutes</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Max Students/Week</label>
+                <input type="number" id="maxStudents" placeholder="e.g., 5">
+              </div>
+
+              <div class="form-field full-width">
+                <label class="check-row">
+                  <input type="checkbox" id="terms" required>
+                  <span>I confirm all information is accurate and agree to the <a href="#">Terms of Service</a> and <a href="#">Professional Code of Conduct</a></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-prev" id="prevBtn" onclick="prevStep()" disabled>← Back</button>
+            <button type="button" class="btn-next" id="nextBtn" onclick="nextStep()">Continue →</button>
+            <button type="submit" class="btn-submit" id="submitBtn" style="display: none;" onclick="submitRegistration()">Complete Registration →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="register.js"></script>
+</body>
+</html>

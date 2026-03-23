@@ -1,0 +1,735 @@
+/* ============================================================
+   NIA PORTAL — REGISTRATION PAGE STYLES
+   Extends base.css
+   ============================================================ */
+
+/* Container for role selection and registration */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   ROLE SELECTION SECTION
+   ============================================================ */
+.role-selection {
+  min-height: 100vh;
+  background: var(--gray-50);
+  padding: 40px 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 60px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--gray-600);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+}
+
+.nav-login {
+  padding: 8px 20px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 40px;
+}
+
+.nav-login:hover {
+  border-color: var(--orange);
+  background: var(--orange-tint);
+  text-decoration: none;
+}
+
+.role-header {
+  text-align: center;
+  margin: 40px 0 48px;
+}
+
+.role-header h1 {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.role-header p {
+  font-size: 18px;
+  color: var(--gray-600);
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto 48px;
+}
+
+.role-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid var(--gray-200);
+  position: relative;
+}
+
+.role-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--orange);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.role-card.selected {
+  border-color: var(--orange);
+  background: var(--orange-tint);
+  box-shadow: 0 8px 24px rgba(255,107,53,0.12);
+}
+
+.role-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.mentor-icon {
+  background: var(--orange-tint);
+  color: var(--orange);
+}
+
+.counselor-icon {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.role-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.role-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--black);
+}
+
+.role-card p {
+  color: var(--gray-600);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.role-card ul {
+  list-style: none;
+}
+
+.role-card li {
+  font-size: 14px;
+  color: var(--gray-600);
+  padding: 6px 0;
+}
+
+.role-check {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.2s ease;
+}
+
+.role-card.selected .role-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.role-action {
+  text-align: center;
+}
+
+.btn-continue {
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-continue:hover:not(:disabled) {
+  background: var(--orange-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255,107,53,0.3);
+}
+
+.btn-continue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login-prompt {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--gray-400);
+}
+
+.login-prompt a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   REGISTRATION SECTION
+   ============================================================ */
+.registration-wrapper {
+  min-height: 100vh;
+  background: var(--gray-50);
+  padding: 20px 0 60px;
+}
+
+.reg-nav {
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.step-badge {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange);
+  background: var(--orange-tint);
+  padding: 6px 14px;
+  border-radius: 40px;
+}
+
+.btn-cancel {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  color: var(--red);
+  background: var(--red-tint);
+}
+
+.registration-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+/* Left Progress Column */
+.reg-progress {
+  background: var(--gray-50);
+  border-right: 1px solid var(--gray-200);
+  padding: 32px;
+}
+
+.progress-card {
+  position: sticky;
+  top: 24px;
+}
+
+.progress-header {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.progress-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--black);
+}
+
+.progress-header p {
+  font-size: 14px;
+  color: var(--gray-600);
+}
+
+.steps-list {
+  margin-bottom: 32px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.2s;
+  border-radius: 8px;
+}
+
+.step-item:hover {
+  opacity: 0.8;
+  background: var(--gray-100);
+  padding-left: 8px;
+}
+
+.step-item.active {
+  opacity: 1;
+}
+
+.step-item.completed {
+  opacity: 0.8;
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.step-item.active .step-number {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.step-item.completed .step-number {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+
+.step-info {
+  flex: 1;
+}
+
+.step-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.progress-stats {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--gray-200);
+}
+
+.progress-label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--gray-600);
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), #ff8a5c);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.progress-percent {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange);
+}
+
+/* Right Form Column */
+.reg-form-container {
+  padding: 40px 48px;
+}
+
+.form-step {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.form-step.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-header {
+  margin-bottom: 32px;
+}
+
+.form-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--black);
+}
+
+.form-header p {
+  color: var(--gray-600);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field.full-width {
+  grid-column: span 2;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.required {
+  color: var(--orange);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 12px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+
+/* Upload Zone Override */
+.upload-zone {
+  cursor: pointer;
+}
+
+.upload-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.upload-content svg {
+  color: var(--gray-400);
+  margin-bottom: 8px;
+}
+
+.upload-content .uz-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-600);
+  margin-bottom: 4px;
+}
+
+.upload-content .uz-sub {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.upload-content .uz-name {
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 8px;
+}
+
+/* Avatar Row Override */
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.avatar-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--gray-100);
+  border: 2px dashed var(--gray-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-meta p {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.avatar-meta span {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.btn-outline {
+  margin-top: 12px;
+  padding: 8px 20px;
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.btn-prev,
+.btn-next,
+.btn-submit {
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-prev {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  color: var(--gray-600);
+}
+
+.btn-prev:hover:not(:disabled) {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.btn-prev:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-next,
+.btn-submit {
+  background: var(--orange);
+  border: none;
+  color: var(--white);
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+  background: var(--orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .registration-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .reg-progress {
+    border-right: none;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  
+  .steps-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding-bottom: 8px;
+  }
+  
+  .step-item {
+    flex-direction: column;
+    text-align: center;
+    min-width: 80px;
+    padding: 12px;
+  }
+  
+  .step-info {
+    text-align: center;
+  }
+  
+  .step-desc {
+    display: none;
+  }
+  
+  .reg-form-container {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .role-header h1 {
+    font-size: 32px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-field.full-width {
+    grid-column: span 1;
+  }
+  
+  .reg-form-container {
+    padding: 24px;
+  }
+  
+  .avatar-row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .nav-links {
+    gap: 20px;
+  }
+  
+  .role-card {
+    padding: 30px;
+  }
+}

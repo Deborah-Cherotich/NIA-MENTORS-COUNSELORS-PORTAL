@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nia Portal — Sign In</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     LEFT — BRAND PANEL
+     ============================================================ -->
+<div class="login-brand">
+  <div class="brand-logo">Nia<span>.</span></div>
+
+  <div class="brand-middle">
+    <h2>Guide students to their <em>right</em> path</h2>
+    <p>Join Nia's network of professional mentors and counsellors helping students discover their careers through personalised guidance.</p>
+    <div class="brand-stats">
+      <div>
+        <div class="brand-stat-num">2.4k+</div>
+        <div class="brand-stat-label">Students</div>
+      </div>
+      <div>
+        <div class="brand-stat-num">380+</div>
+        <div class="brand-stat-label">Mentors</div>
+      </div>
+      <div>
+        <div class="brand-stat-num">95%</div>
+        <div class="brand-stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-bottom">
+    <div class="brand-badges">
+      <span class="brand-badge">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke-width="1.6"/><path d="M5.5 8l2 2 3-3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Verified Professionals
+      </span>
+      <span class="brand-badge">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="5" width="11" height="9" rx="1.5" stroke-width="1.6"/><path d="M5.5 5V4a2.5 2.5 0 0 1 5 0v1" stroke-width="1.6"/></svg>
+        Secure & Private
+      </span>
+      <span class="brand-badge">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.6L14 6.5l-3 2.9.7 4.1L8 11.4l-3.7 2.1.7-4.1L2 6.5l4.2-.9L8 2z" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        Personality Matched
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     RIGHT — AUTH FORMS
+     ============================================================ -->
+<div class="login-form-panel">
+  <div class="login-form-inner">
+
+    <!-- Header -->
+    <div class="login-form-header">
+      <div class="login-eyebrow">Professional Portal</div>
+      <h1>Welcome back</h1>
+      <p>Sign in to manage your sessions, appointments and students.</p>
+    </div>
+
+    <!-- Tab Switch -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" data-tab="signup" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- ========================
+         LOGIN PANEL
+         ======================== -->
+    <div class="auth-panel active" id="panel-login">
+      <form onsubmit="handleLogin(event)" novalidate>
+        <div class="login-fstack">
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="l-email" name="email"
+                   placeholder="Enter your email" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="l-password" name="password"
+                     placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="pw-toggle"
+                      onclick="togglePw('l-password', this)">SHOW</button>
+            </div>
+          </div>
+
+          <div class="forgot-row">
+            <a href="#" style="font-size:0.82rem;">Forgot password?</a>
+          </div>
+
+          <!-- Error banner -->
+          <div id="login-error" style="display:none; align-items:center; gap:9px;
+               background:var(--red-tint); color:var(--red); padding:10px 14px;
+               border-radius:var(--r-sm); font-size:0.82rem; font-weight:500;
+               border:1px solid #fca5a5;">
+            <svg style="width:15px;height:15px;stroke:var(--red);flex-shrink:0" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6.5" stroke-width="1.6"/>
+              <path d="M8 5v3.5M8 10.5v.5" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-primary-full" id="btn-login"
+                  style="margin-top:0.5rem;">
+            Sign In
+          </button>
+
+        </div>
+      </form>
+
+      <div class="form-switch">
+        Don't have an account?
+        <a href="#" onclick="switchTab('signup'); return false;">Create one here</a>
+      </div>
+    </div>
+
+
+    <!-- ========================
+         SIGN UP PANEL
+         ======================== -->
+    <div class="auth-panel" id="panel-signup">
+      <form onsubmit="handleSignup(event)" novalidate>
+        <div class="login-fstack">
+
+          <!-- Role pills -->
+          <div>
+            <div style="font-size:0.78rem;font-weight:600;color:var(--gray-600);
+                        text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">
+              I am joining as
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+
+              <div class="role-pill" data-role="mentor" onclick="selectRole('mentor')"
+                   style="border:2px solid var(--gray-200); border-radius:var(--r-lg);
+                          padding:1rem; cursor:pointer; transition:all 0.18s ease; background:var(--white);">
+                <input type="radio" name="s-role" value="mentor"
+                       style="display:none" />
+                <div style="width:36px;height:36px;border-radius:var(--r-sm);
+                            background:var(--orange-tint);display:flex;align-items:center;
+                            justify-content:center;margin-bottom:0.6rem;">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="2" y="7" width="14" height="9" rx="1.5" stroke="var(--orange)" stroke-width="1.6"/>
+                    <path d="M6 7V5.5A3 3 0 0 1 12 5.5V7" stroke="var(--orange)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M2 10h14" stroke="var(--orange)" stroke-width="1.6"/>
+                  </svg>
+                </div>
+                <div style="font-size:0.875rem;font-weight:700;color:var(--black);margin-bottom:2px;">Mentor</div>
+                <div style="font-size:0.75rem;color:var(--gray-400);">Career guidance</div>
+              </div>
+
+              <div class="role-pill" data-role="counsellor" onclick="selectRole('counsellor')"
+                   style="border:2px solid var(--gray-200); border-radius:var(--r-lg);
+                          padding:1rem; cursor:pointer; transition:all 0.18s ease; background:var(--white);">
+                <input type="radio" name="s-role" value="counsellor"
+                       style="display:none" />
+                <div style="width:36px;height:36px;border-radius:var(--r-sm);
+                            background:var(--orange-tint);display:flex;align-items:center;
+                            justify-content:center;margin-bottom:0.6rem;">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M16 12.5a1.5 1.5 0 0 1-1.5 1.5H5l-3 3V4a1.5 1.5 0 0 1 1.5-1.5H14.5A1.5 1.5 0 0 1 16 4z" stroke="var(--orange)" stroke-width="1.6"/>
+                    <path d="M6 7.5h6M6 10.5h4" stroke="var(--orange)" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div style="font-size:0.875rem;font-weight:700;color:var(--black);margin-bottom:2px;">Counsellor</div>
+                <div style="font-size:0.75rem;color:var(--gray-400);">Student support</div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="s-name" name="full_name"
+                   placeholder="Enter your full name" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="s-email" name="email"
+                   placeholder="Enter your email" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="s-password" name="password"
+                     placeholder="Min. 8 characters" autocomplete="new-password" minlength="8" />
+              <button type="button" class="pw-toggle"
+                      onclick="togglePw('s-password', this)">SHOW</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Confirm Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="s-confirm" name="confirm"
+                     placeholder="Re-enter password" autocomplete="new-password" />
+              <button type="button" class="pw-toggle"
+                      onclick="togglePw('s-confirm', this)">SHOW</button>
+            </div>
+          </div>
+
+          <!-- Error banner -->
+          <div id="signup-error" style="display:none; align-items:center; gap:9px;
+               background:var(--red-tint); color:var(--red); padding:10px 14px;
+               border-radius:var(--r-sm); font-size:0.82rem; font-weight:500;
+               border:1px solid #fca5a5;">
+            <svg style="width:15px;height:15px;stroke:var(--red);flex-shrink:0" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6.5" stroke-width="1.6"/>
+              <path d="M8 5v3.5M8 10.5v.5" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-primary-full" id="btn-signup"
+                  style="margin-top:0.5rem;">
+            Create Account &amp; Continue
+          </button>
+
+          <p style="font-size:0.78rem;color:var(--gray-400);text-align:center;line-height:1.5;">
+            By creating an account you agree to our
+            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+          </p>
+
+        </div>
+      </form>
+
+      <div class="form-switch">
+        Already have an account?
+        <a href="#" onclick="switchTab('login'); return false;">Sign in</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="login.js"></script>
+
+<script>
+  /* Role pill selected style */
+  const style = document.createElement('style');
+  style.textContent = `.role-pill.selected {
+    border-color: var(--orange) !important;
+    background: var(--orange-tint) !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+  }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>

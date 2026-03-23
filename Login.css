@@ -1,0 +1,264 @@
+/* ============================================================
+   NIA PORTAL — LOGIN PAGE
+   login.css  |  After base.css
+   ============================================================ */
+
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+}
+
+/* ============================================================
+   LEFT PANEL — Brand
+   ============================================================ */
+.login-brand {
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative geometric shapes */
+.login-brand::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border: 60px solid var(--orange);
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+.login-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 240px; height: 240px;
+  background: var(--orange);
+  border-radius: 50%;
+  opacity: 0.06;
+}
+
+.brand-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
+}
+.brand-logo span { color: var(--orange); }
+
+.brand-middle {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-middle h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.5px;
+}
+
+.brand-middle h2 em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+.brand-middle p {
+  font-size: 0.95rem;
+  color: #888;
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+.brand-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.brand-stat-label {
+  font-size: 0.78rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.brand-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-badges {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #2a2a2a;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #777;
+  transition: all 0.2s ease;
+}
+
+.brand-badge svg {
+  width: 13px; height: 13px;
+  stroke: var(--orange); stroke-width: 1.8;
+}
+
+/* ============================================================
+   RIGHT PANEL — Form
+   ============================================================ */
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  background: var(--white);
+}
+
+.login-form-inner {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form-header {
+  margin-bottom: 2.5rem;
+}
+
+.login-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.login-form-header h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.login-form-header p {
+  font-size: 0.9rem;
+  color: var(--gray-400);
+}
+
+/* ---- Tab switcher ---- */
+.auth-tabs {
+  display: flex;
+  background: var(--gray-100);
+  border-radius: var(--r-md);
+  padding: 4px;
+  margin-bottom: 2rem;
+  gap: 4px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-400);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.auth-tab.active {
+  background: var(--white);
+  color: var(--black);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.auth-panel { display: none; }
+.auth-panel.active { display: block; }
+
+/* ---- Form sections ---- */
+.login-fstack { display: flex; flex-direction: column; gap: 1.1rem; }
+
+/* ---- Divider with text ---- */
+.form-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.25rem 0;
+  font-size: 0.78rem;
+  color: var(--gray-300);
+}
+.form-divider::before,
+.form-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-200);
+}
+
+/* ---- Switch link ---- */
+.form-switch {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  margin-top: 1.25rem;
+}
+
+/* ---- Forgot ---- */
+.forgot-row {
+  text-align: right;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 800px) {
+  body { grid-template-columns: 1fr; }
+  .login-brand {
+    padding: 2rem;
+    min-height: 220px;
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+  .brand-middle h2 { font-size: 1.5rem; }
+  .brand-middle p, .brand-stats, .brand-badges { display: none; }
+  .login-form-panel { padding: 2rem 1.5rem; }
+}
